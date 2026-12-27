@@ -251,8 +251,6 @@ Slice → Export → the first line of the file must be `; jpg begin 200*200 …
 
 GPL-3.0 — see [LICENSE](LICENSE).
 
----
-
 <hr style="border:0.5px solid #eee; margin:30px 0;"/>
 <p align="center">
   <a href="https://www.youtube.com/c/Mkitt">

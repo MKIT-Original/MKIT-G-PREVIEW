@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<title>MKIT G-PREVIEW — پیش‌نمایش G-code بدون پایتون</title>
+<title>MKIT G-PREVIEW — G-code preview without Python</title>
 <style>
   body{font-family:Tahoma,"Segoe UI",sans-serif;background:#141518;color:#e8e8e8;margin:0;padding:24px;line-height:2}
   .wrap{max-width:840px;margin:0 auto}
   h1{font-size:22px;color:#00c853;border-bottom:2px solid #00c853;padding-bottom:10px}
   h2{font-size:18px;color:#ffd54f;margin-top:30px}
   .step{background:#1e1f23;border:1px solid #33363d;border-radius:12px;padding:18px 20px;margin:16px 0}
-  .num{display:inline-block;background:#00c853;color:#000;font-weight:bold;border-radius:50%;width:34px;height:34px;text-align:center;line-height:34px;margin-left:10px;font-size:17px}
+  .num{display:inline-block;background:#00c853;color:#000;font-weight:bold;border-radius:50%;width:34px;height:34px;text-align:center;line-height:34px;margin-right:10px;font-size:17px}
   .step h3{display:inline;font-size:16px;color:#fff;vertical-align:middle}
   .code{background:#0c0d10;border:1px solid #3a3d44;border-radius:6px;padding:8px 14px;font-family:Consolas,monospace;color:#7ee787;direction:ltr;text-align:left;font-size:14px;margin:8px 0;overflow-x:auto}
-  .warn{background:#3a2f10;border-right:4px solid #ffb300;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
-  .ok{background:#0e2f1c;border-right:4px solid #00c853;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
-  .del{background:#3a1516;border-right:4px solid #e53935;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+  .warn{background:#3a2f10;border-left:4px solid #ffb300;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+  .ok{background:#0e2f1c;border-left:4px solid #00c853;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
+  .del{background:#3a1516;border-left:4px solid #e53935;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14px}
   .kbd{background:#2d3036;border:1px solid #555;border-radius:4px;padding:1px 7px;font-size:13px;font-family:monospace}
   .brand{background:#0e2f1c;border:1px solid #00c853;border-radius:10px;padding:12px 16px;margin:14px 0;text-align:center}
   .brand b{color:#00c853;font-size:18px}
@@ -22,37 +22,37 @@
 </head>
 <body><div class="wrap">
 
-<div class="brand"><b>MKIT G-PREVIEW</b><br>پیش‌نمایش فایل G-code روی صفحه‌ی پرینتر — بدون نصب هیچ‌چیز</div>
+<div class="brand"><b>MKIT G-PREVIEW</b><br>G-code file preview on the printer screen — with nothing to install</div>
 
-<h1>📦 بسته‌ی پرتابل MKIT G-PREVIEW</h1>
-<p><b>MKIT_G-PREVIEW.zip</b> (۱۸ مگ) — داخلش: پایتون پرتابل (بدون نصب) + Pillow + اسکریپت <span class="kbd">mkit_g-preview.py</span> + لانچر <span class="kbd">mkit_g-preview.bat</span>. بدون installer، بدون pip، بدون دستکاری سیستم.</p>
-<div class="ok">✅ سیاست اسکریپت: <b>به G-code دست نمی‌زند</b> — فقط بلاک عکس را با فرمت صفحه‌ی استوک کریالیتی (<span class="kbd">; jpg begin 200*200</span>) جایگزین می‌کند و اگر اطلاعات صفحه (FLAVOR/TIME/Filament/layer/MAXZ) نباشد فقط اضافه می‌کند. بقیه‌ی فایل بایت‌به‌بایت دست‌نخورده می‌ماند. بک‌گراند عکس = مشکی.</div>
+<h1>📦 The MKIT G-PREVIEW portable package</h1>
+<p><b>MKIT_G-PREVIEW.zip</b> (18 MB) — inside: portable Python (no install) + Pillow + the <span class="kbd">mkit_g-preview.py</span> script + the <span class="kbd">mkit_g-preview.bat</span> launcher. No installer, no pip, no system changes.</p>
+<div class="ok">✅ Script policy: <b>it does not touch the G-code</b> — it only replaces the image block with the stock Creality screen format (<span class="kbd">; jpg begin 200*200</span>) and, if the screen metadata (FLAVOR/TIME/Filament/layer/MAXZ) is missing, it only adds it. The rest of the file stays byte-for-byte intact. Image background = black.</div>
 
-<div class="step"><span class="num">۱</span><h3>پاک‌سازی نسخه‌ی قبلی (اگر هست)</h3>
-<p>اگر پوشه‌ی <span class="kbd">MKIT_G-PREVIEW</span> قبلی در OrcaSlicer داری، کامل پاکش کن و خط Post-processing قبلی را هم از Orca حذف کن تا قاطی نشوند.</p>
+<div class="step"><span class="num">1</span><h3>Clean up the previous version (if any)</h3>
+<p>If you still have an older <span class="kbd">MKIT_G-PREVIEW</span> folder in OrcaSlicer, delete it completely and remove the old Post-processing line from Orca so the two never mix.</p>
 </div>
 
-<div class="step"><span class="num">۲</span><h3>Extract داخل پوشه‌ی OrcaSlicer</h3>
-<p>ZIP را Extract کن به: <span class="kbd">C:\Users\...\AppData\Roaming\OrcaSlicer\MKIT_G-PREVIEW\</span><br>
-سریع‌تر: <span class="kbd">Win+R</span> → بنویس <span class="kbd">%AppData%\OrcaSlicer</span> → Enter → پوشه‌ی ZIP را همان‌جا باز کن.</p>
-<div class="warn">⚠️ داخل MKIT_G-PREVIEW باید <b>مستقیم</b> این‌ها را ببینی: <span class="kbd">python.exe</span> ،<span class="kbd">mkit_g-preview.py</span> ،<span class="kbd">mkit_g-preview.bat</span> ،<span class="kbd">PIL</span>. اگر یک پوشه‌ی دیگر داخلش بود (Extract تودرتو)، محتویات پوشه‌ی داخلی را یک سطح بالا بیاور.</div>
+<div class="step"><span class="num">2</span><h3>Extract inside the OrcaSlicer folder</h3>
+<p>Extract the ZIP to: <span class="kbd">C:\Users\...\AppData\Roaming\OrcaSlicer\MKIT_G-PREVIEW\</span><br>
+Faster: <span class="kbd">Win+R</span> → type <span class="kbd">%AppData%\OrcaSlicer</span> → Enter → open the ZIP right there.</p>
+<div class="warn">⚠️ Inside MKIT_G-PREVIEW you must see <b>directly</b>: <span class="kbd">python.exe</span>, <span class="kbd">mkit_g-preview.py</span>, <span class="kbd">mkit_g-preview.bat</span>, <span class="kbd">PIL</span>. If there is another folder inside it (nested extraction), move the inner folder's contents one level up.</div>
 </div>
 
-<div class="step"><span class="num">۳</span><h3>مسیر را تایپ نکن — Copy as path</h3>
-<p>در OrcaSlicer: Process → Others → Advanced روشن → Post-processing Scripts → خط قبلی را پاک کن. بعد: راست‌کلیک روی <span class="kbd">mkit_g-preview.bat</span> واقعی → <b>Copy as path</b> → در کادر پیست کن و کوتیشن‌ها را نگه دار:</p>
+<div class="step"><span class="num">3</span><h3>Never type the path — Copy as path</h3>
+<p>In OrcaSlicer: Process → Others → Advanced on → Post-processing Scripts → delete the old line. Then: right-click the real <span class="kbd">mkit_g-preview.bat</span> → <b>Copy as path</b> → paste it into the box and keep the quotes:</p>
 <div class="code">"C:\Users\...\AppData\Roaming\OrcaSlicer\MKIT_G-PREVIEW\mkit_g-preview.bat" "{output_path}"</div>
-<div class="warn">⚠️ اگر Orca خطای «script does not exist» داد یعنی مسیر تایپی اشتباه است — هیچ‌چیز را دستی ننویس، فقط با Copy as path از فایل واقعی بگیر.</div>
-<div class="ok">✅ در post-processing کلمه‌ی <b>python</b> ننویس — لانچر خودش پایتونِ کنارش را صدا می‌زند.</div>
+<div class="warn">⚠️ If Orca says "script does not exist", the typed path is wrong — never write anything by hand, always take it with Copy as path from the real file.</div>
+<div class="ok">✅ Do not write the word <b>python</b> in post-processing — the launcher calls the Python sitting next to it by itself.</div>
 </div>
 
-<div class="step"><span class="num">۴</span><h3>تنظیمات عکس — PNG بمان</h3>
-<p>Printer settings → G-code thumbnails = <span class="kbd">48x48/PNG, 300x300/PNG</span> — همان پیش‌فرض! اسکریپت PNG و JPG هر دو را می‌فهمد و شفافیت را <b>مشکی</b> می‌کند.</p>
+<div class="step"><span class="num">4</span><h3>Image settings — keep PNG</h3>
+<p>Printer settings → G-code thumbnails = <span class="kbd">48x48/PNG, 300x300/PNG</span> — the default! The script understands both PNG and JPG and flattens transparency to <b>black</b>.</p>
 </div>
 
-<div class="step"><span class="num">۵</span><h3>اسلایس، چک، چاپ</h3>
-<p>Export → فایل با Notepad: خط اول باید باشد <span class="code" style="display:inline">; jpg begin 200*200 ... 240</span> و بعد از بلاک <span class="kbd">;FLAVOR:Marlin</span> ... تا <span class="kbd">;MAXZ:</span> → کارت SD جلوی پرینتر (اسلات جلو) → تپ روی فایل → پیش‌نمایش با بک‌گراند مشکی ✅</p>
+<div class="step"><span class="num">5</span><h3>Slice, check, print</h3>
+<p>Export → open the file in Notepad: the first line must be <span class="code" style="display:inline">; jpg begin 200*200 ... 240</span> followed by <span class="kbd">;FLAVOR:Marlin</span> ... up to <span class="kbd">;MAXZ:</span> → SD card in the front slot of the printer → tap the file → the preview with the black background ✅</p>
 </div>
 
-<div class="del">پاک‌سازی: ZIP و پوشه‌ها و راهنماهای نسخه‌های قبلی (MKIT_G-PREVIEW و...) را نگه ندار — فقط همین نسخه‌ی MKIT G-PREVIEW.</div>
+<div class="del">Cleanup: do not keep the ZIPs, folders and guides of the previous versions (MKIT_G-PREVIEW and so on) — only this MKIT G-PREVIEW version.</div>
 
 </div></body></html>
