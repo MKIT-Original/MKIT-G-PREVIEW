@@ -241,7 +241,7 @@ Open **Printer settings** → **Basic information** tab (pencil icon on the prin
 ### ✅ Result
 
 <p align="center">
-  <img src="assets/screen_preview.jpg" width="260" alt="result on printer screen">
+  <img src="assets/tap_confirm.jpg" width="260" alt="result on printer screen">
 </p>
 
 Slice → Export → the first line of the file must be `; jpg begin 200*200 … 240` → put the file on the SD card (front slot, ≤ 8 GB / FAT32) → tap it on the printer screen → the black-background preview above 🎉
