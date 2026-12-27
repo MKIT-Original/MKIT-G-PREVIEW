@@ -253,6 +253,27 @@ GPL-3.0 — see [LICENSE](LICENSE).
 
 ---
 
-[![](https://cdn.simpleicons.org/youtube/FF0000)](https://www.youtube.com/c/Mkitt)[![](https://cdn.simpleicons.org/instagram/E4405F)](https://www.instagram.com/mkit.offcial)[![](https://cdn.simpleicons.org/telegram/2CA5E0)](https://t.me/Mkit_ORG)[![](https://cdn.simpleicons.org/github/ffffff)](https://github.com/MKIT-Original)[![](https://cdn.simpleicons.org/pinterest/E60023)](https://pin.it/6VjUmu5kY)
+<hr style="border:0.5px solid #eee; margin:30px 0;"/>
+<p align="center">
+  <a href="https://www.youtube.com/c/Mkitt">
+    <img src="https://cdn.simpleicons.org/youtube/FF0000" width="45" style="background:white;border-radius:50%;padding:8px;" />
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://www.instagram.com/mkit.offcial">
+    <img src="https://cdn.simpleicons.org/instagram/E4405F" width="45" style="background:white;border-radius:50%;padding:8px;" />
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://t.me/Mkit_ORG">
+    <img src="https://cdn.simpleicons.org/telegram/2CA5E0" width="45" style="background:white;border-radius:50%;padding:8px;" />
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/MKIT-Original">
+    <img src="https://cdn.simpleicons.org/github/ffffff" width="45" style="background:#181717;border-radius:50%;padding:8px;" />
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://pin.it/6VjUmu5kY">
+    <img src="https://cdn.simpleicons.org/pinterest/E60023" width="45" style="background:white;border-radius:50%;padding:8px;" />
+  </a>
+</p>
 
 <p align="center"><b>MKIT G-PREVIEW</b> — Part of the MKIT projects · Made with ♥ for the Ender-3 S1 family</p>
